@@ -31,5 +31,3 @@ scjssconfig.json
 
 # vercel
 .vercel
-# lock files (matches other examples in this repo)
-package-lock.json
