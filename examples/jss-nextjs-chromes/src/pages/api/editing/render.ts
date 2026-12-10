@@ -40,7 +40,13 @@ export const config = {
   },
 };
 
-// Wire up the EditingRenderMiddleware handler
-const handler = new EditingRenderMiddleware().getHandler();
+// Wire up the EditingRenderMiddleware handler.
+// [Chromes mode] The middleware renders the page by calling this same server. By default it uses
+// the request's public host, but on XM Cloud the editing host's public URL sits behind Cloudflare,
+// which blocks requests coming from the host itself (403), and may reach a different instance than
+// the one holding the cached editing data. Call the local Next.js server directly instead.
+const handler = new EditingRenderMiddleware({
+  resolveServerUrl: () => `http://localhost:${process.env.PORT || 3000}`,
+}).getHandler();
 
 export default handler;
