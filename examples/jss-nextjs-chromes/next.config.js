@@ -1,3 +1,6 @@
+// Map Content SDK env var names (provided by XM Cloud) onto JSS names before reading config
+require('./env-aliases');
+
 const jssConfig = require('./src/temp/config');
 const plugins = require('./src/temp/next-config-plugins') || {};
 
