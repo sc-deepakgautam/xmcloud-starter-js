@@ -71,6 +71,9 @@
     <None Include="web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="xdts\web.config.xdt" />
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="App_Config\Include\" />
   </ItemGroup>
   <PropertyGroup>
